@@ -8,6 +8,7 @@ import {
 import {ActivatedRoute} from '@angular/router';
 import {untilDestroyed, UntilDestroy} from '@ngneat/until-destroy';
 import {PlayersService} from '../_services/players.service';
+import { PlayerSummary } from './player-summary.interface';
 
 @UntilDestroy()
 @Component({
@@ -18,21 +19,34 @@ import {PlayersService} from '../_services/players.service';
 })
 export class PlayerSummaryComponent implements OnInit, OnDestroy {
 
+  playerSummary?: PlayerSummary;
+  loading = false;
+  error: string | null = null;
+
   constructor(
     protected activatedRoute: ActivatedRoute,
     protected cdr: ChangeDetectorRef,
     protected playersService: PlayersService,
-  ) {
-
-  }
+  ) {}
 
   ngOnInit(): void {
-    this.playersService.getPlayerSummary(1).pipe(untilDestroyed(this)).subscribe(data => {
-      console.log(data.apiResponse);
+    this.loading = true;
+    this.playersService.getPlayerSummary(1).pipe(untilDestroyed(this)).subscribe({
+      next: (data) => {
+        this.playerSummary = data;
+        this.loading = false;
+        this.error = null;
+        console.log('✅ Player Summary:', this.playerSummary);
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.error = 'Failed to load player summary';
+        this.loading = false;
+        console.error(err);
+        this.cdr.detectChanges();
+      },
     });
   }
 
-  ngOnDestroy() {
-  }
-
+  ngOnDestroy() {}
 }

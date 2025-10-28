@@ -1,1 +1,35 @@
-<div class="placeholder">Place your content here!</div>
+<div class="player-summary" *ngIf="playerSummary; else loadingOrError">
+  <h2>{{ playerSummary.player.name }}</h2>
+  <p *ngIf="playerSummary.player.team">Team: {{ playerSummary.player.team }}</p>
+  <p *ngIf="playerSummary.player.position">Position: {{ playerSummary.player.position }}</p>
+
+  <div class="totals">
+    <h3>Season Totals</h3>
+    <ul>
+      <li>Points: {{ playerSummary.totals.points }}</li>
+      <li>Rebounds: {{ playerSummary.totals.rebounds }}</li>
+      <li>Assists: {{ playerSummary.totals.assists }}</li>
+      <li>Turnovers: {{ playerSummary.totals.turnovers }}</li>
+      <li>Avg Minutes: {{ playerSummary.totals.avg_minutes }}</li>
+      <li>FG%: {{ playerSummary.totals.fg_percent }}%</li>
+      <li>3PT%: {{ playerSummary.totals.three_percent }}%</li>
+    </ul>
+  </div>
+
+  <div class="ranks" *ngIf="playerSummary.ranks">
+    <h3>League Ranks</h3>
+    <ul>
+      <li>Points Rank: {{ playerSummary.ranks.pointsRank }}</li>
+      <li>Rebounds Rank: {{ playerSummary.ranks.reboundsRank }}</li>
+      <li>Assists Rank: {{ playerSummary.ranks.assistsRank }}</li>
+      <li>Turnovers Rank: {{ playerSummary.ranks.turnoversRank }}</li>
+    </ul>
+  </div>
+</div>
+
+<ng-template #loadingOrError>
+  <div class="loading">
+    <p *ngIf="loading">Loading player summary...</p>
+    <p *ngIf="error">{{ error }}</p>
+  </div>
+</ng-template>
